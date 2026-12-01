@@ -223,7 +223,8 @@ function Cartao({ r, gestao, exibidoEm, compacto = false }: { r: CalRow; gestao:
   const comecouAntes = splitLocal(r.starts_at).date < exibidoEm
   const madrugada = splitLocal(r.starts_at).date !== splitLocal(new Date(new Date(r.ends_at).getTime() - 1).toISOString()).date
   const local = [r.location, r.city].filter(Boolean).join(', ')
-  const titulo = gestao ? <Link to={`${midia ? '/midias' : '/trabalhos'}/${r.job_id}`}>{r.title}</Link> : r.title
+  const titulo = gestao ? <Link to={`${midia ? '/midias' : '/trabalhos'}/${r.job_id}`}>{r.title}</Link>
+    : (r.status === 'publicado' || r.status === 'realizado') ? <Link to={`/enviar/${r.job_id}`}>{r.title}</Link> : r.title
 
   return (
     <article className={`cartao s-${sit}${compacto ? ' compacto' : ''}`}>
