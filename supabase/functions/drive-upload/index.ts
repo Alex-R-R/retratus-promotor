@@ -29,7 +29,10 @@ async function tokenGoogle() {
       grant_type: 'refresh_token',
     }),
   })
-  if (!r.ok) throw new Recusa('O app perdeu o acesso ao Google Drive. Avise a gestão.', 502)
+  if (!r.ok) {
+    console.error('token google', r.status, await r.text())
+    throw new Recusa('O app perdeu o acesso ao Google Drive. Avise a gestão.', 502)
+  }
   return (await r.json()).access_token as string
 }
 
