@@ -60,7 +60,6 @@ export default function Inicio() {
       <div className="cabecalho">
         <div>
           <h1 className="titulo">Olá, {primeiroNome}</h1>
-          <p className="subtitulo">{staff ? 'Como estão os trabalhos do período, quem está trabalhando e os avisos da operação.' : midia ? 'Os trabalhos que precisam de fotos e vídeos e os avisos da operação.' : 'Seus avisos de vagas e de seleção para trabalhos.'}</p>
         </div>
       </div>
 

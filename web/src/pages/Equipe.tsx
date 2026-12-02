@@ -41,9 +41,6 @@ export default function Equipe() {
       <div className="cabecalho">
         <div>
           <h1 className="titulo">Equipe</h1>
-          <p className="subtitulo">
-            {dono ? 'Aprove cadastros novos e defina o perfil e o vínculo de cada pessoa.' : 'Consulte a equipe. Aprovações e mudanças de perfil são feitas pelos donos.'}
-          </p>
         </div>
       </div>
 

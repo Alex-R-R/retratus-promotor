@@ -82,7 +82,6 @@ export default function Valores() {
       <div className="cabecalho">
         <div>
           <h1 className="titulo">Valores</h1>
-          <p className="subtitulo">O valor de cada promotor por trabalho. Eventos vêm da tabela de horas; ações e ajustes você digita. Só os donos veem esta tela.</p>
         </div>
       </div>
 

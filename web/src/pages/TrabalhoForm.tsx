@@ -140,7 +140,6 @@ export default function TrabalhoForm() {
         <div>
           <p className="voltar"><Link to={id ? `/trabalhos/${id}` : '/trabalhos'}>{id ? 'Voltar ao trabalho' : 'Voltar aos trabalhos'}</Link></p>
           <h1 className="titulo">{editando ? 'Editar trabalho' : 'Novo trabalho'}</h1>
-          <p className="subtitulo">{editando ? 'Promotores já escalados recebem aviso se o horário mudar.' : 'O trabalho fica como rascunho até você publicar. Só então os promotores veem a vaga.'}</p>
         </div>
       </div>
 

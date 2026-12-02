@@ -48,7 +48,6 @@ export default function Midias() {
       <div className="cabecalho">
         <div>
           <h1 className="titulo">Mídias</h1>
-          <p className="subtitulo">Fotos e vídeos de cada trabalho ficam no Google Drive da Retratus. Aqui você guarda os links e vê quais trabalhos ainda estão sem cobertura.</p>
         </div>
       </div>
 

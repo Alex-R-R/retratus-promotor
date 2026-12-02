@@ -61,7 +61,6 @@ export default function Contratantes() {
       <div className="cabecalho">
         <div>
           <h1 className="titulo">Contratantes</h1>
-          <p className="subtitulo">Só os da lista aparecem ao montar um trabalho. Quem é cadastrado na hora fica em Avulsos.</p>
         </div>
         {!aberto && <button className="btn" onClick={novo}>Novo contratante</button>}
       </div>

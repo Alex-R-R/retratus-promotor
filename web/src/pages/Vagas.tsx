@@ -20,7 +20,6 @@ export default function Vagas() {
       <div className="cabecalho">
         <div>
           <h1 className="titulo">Vagas abertas</h1>
-          <p className="subtitulo">Escolha os equipamentos que você opera e se candidate. A candidatura fecha 24 horas antes do início. Se for escolhido, você recebe um aviso.</p>
         </div>
       </div>
 

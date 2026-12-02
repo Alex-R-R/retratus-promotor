@@ -100,9 +100,6 @@ export default function Agenda() {
       <div className="cabecalho">
         <div>
           <h1 className="titulo">Agenda</h1>
-          <p className="subtitulo">
-            {verTodos ? 'Quando, onde e quem trabalha em cada evento e ação.' : 'Os dias em que você está escalado, com horário, local e equipamento.'}
-          </p>
         </div>
       </div>
 

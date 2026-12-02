@@ -72,7 +72,6 @@ export default function Trabalhos() {
       <div className="cabecalho">
         <div>
           <h1 className="titulo">Trabalhos</h1>
-          <p className="subtitulo">Eventos e ações com as vagas por equipamento. Abra um trabalho para publicar, ver candidatos e escolher a equipe.</p>
         </div>
         {gestao && <Link className="btn" to="/trabalhos/novo">Novo trabalho</Link>}
       </div>
