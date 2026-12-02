@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabase'
 import { formatPhone } from '../lib/format'
 import { BRIEFING_LABEL, dbError, rpc, STATUS_LABEL, TIPO_LABEL, type Candidate, type JobStatus, type JobType, type Briefing } from '../lib/jobs'
 import { dataCurta, dataHora, diaSemana, faixa } from '../lib/time'
-import { isStaff, LINK_LABEL } from '../lib/types'
+import { isStaff } from '../lib/types'
 
 interface Job { id: string; type: JobType; title: string; status: JobStatus; briefing: Briefing; location: string | null; city: string | null; notes: string | null; cancel_reason: string | null; clients: { name: string } | null }
 interface Dia { id: string; starts_at: string; ends_at: string }
@@ -176,7 +176,6 @@ export default function TrabalhoDetalhe() {
             <h2 id="equipe">Equipe</h2>
             <Ocupacao preenchidas={preenchidas} total={totalVagas} />
           </div>
-          {job.status === 'rascunho' && <p className="dica">Publique o trabalho para os promotores verem a vaga e se candidatarem. Você já pode escalar pessoas direto.</p>}
 
           {slots.map(slot => {
             const cand = naoSelecionados(slot.equipment)
@@ -223,7 +222,7 @@ export default function TrabalhoDetalhe() {
                               <div>
                                 <strong>{c.full_name}</strong>
                                 <span className="meta-pequena">
-                                  {LINK_LABEL[c.link]}{c.applied_at ? `, candidatura em ${dataHora(c.applied_at)}` : ''}
+                                  {c.applied_at ? `Candidatura em ${dataHora(c.applied_at)}` : ''}
                                 </span>
                                 {conflitos.length > 0 && <span className="conflito">{todosEmConflito ? 'Já escalado em outro trabalho no mesmo horário' : `Já escalado em outro trabalho em ${conflitos.length} ${conflitos.length === 1 ? 'dia' : 'dias'}`}</span>}
                               </div>
@@ -271,7 +270,7 @@ export default function TrabalhoDetalhe() {
         {escolha && (
           <form method="dialog" onSubmit={e => { e.preventDefault(); void confirmarEscolha() }}>
             <h2 id="titulo-escolha">Escalar {escolha.promotor.nome}</h2>
-            <p className="dica">{escolha.equipamento}. Marque os dias em que a pessoa trabalha.</p>
+            <p className="dica">{escolha.equipamento}</p>
             <ul className="escolha-dias">
               {diasFuturos.map(d => {
                 const cheio = (ocupacao.get(`${escolha.equipamento}|${d.id}`) ?? 0) >= (slots.find(s => s.equipment === escolha.equipamento)?.capacity ?? 0)
@@ -307,7 +306,6 @@ export default function TrabalhoDetalhe() {
           if (ok) dialogoCancelar.current?.close()
         }}>
           <h2 id="titulo-cancelar">Cancelar {job.title}</h2>
-          <p className="dica">Quem estava escalado recebe um aviso. O histórico do trabalho fica guardado.</p>
           <div className="campo">
             <label htmlFor="motivo">Motivo</label>
             <input id="motivo" value={motivo} onChange={e => setMotivo(e.target.value)} placeholder="Ex.: contratante adiou o evento" />

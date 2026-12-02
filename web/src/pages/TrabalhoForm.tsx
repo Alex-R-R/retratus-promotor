@@ -151,7 +151,6 @@ export default function TrabalhoForm() {
               <label key={t} className={tipo === t ? 'marcado' : ''}>
                 <input type="radio" name="tipo" value={t} checked={tipo === t} onChange={() => mudarTipo(t)} />
                 <strong>{t === 'evento' ? 'Evento' : 'Ação'}</strong>
-                <span>{t === 'evento' ? 'Um dia, com início e fim. Pode virar a madrugada.' : 'Vários dias, cada um com seu horário.'}</span>
               </label>
             ))}
           </div>
@@ -172,7 +171,6 @@ export default function TrabalhoForm() {
               <div className="campo">
                 <label htmlFor="novo-cliente">Nome do contratante</label>
                 <input id="novo-cliente" value={novoCliente} onChange={e => setNovoCliente(e.target.value)} />
-                <span className="dica">Não entra na lista. Para usar de novo, adicione em Contratantes.</span>
               </div>
             )}
           </div>
@@ -196,7 +194,6 @@ export default function TrabalhoForm() {
           <div className="campo">
             <label htmlFor="obs">Observações para a equipe</label>
             <textarea id="obs" rows={3} value={obs} onChange={e => setObs(e.target.value)} placeholder="Traje, ponto de encontro, montagem, contato no local." />
-            <span className="dica">Os promotores veem este texto na vaga.</span>
           </div>
         </fieldset>
 
@@ -235,7 +232,6 @@ export default function TrabalhoForm() {
 
         <fieldset className="grupo">
           <legend>{tipo === 'evento' ? 'Vagas por equipamento' : 'Vagas por serviço'}</legend>
-          <p className="dica">Quantas pessoas cada equipamento precisa{tipo === 'acao' ? ' em cada dia' : ''}. Deixe zero nos que não vão.</p>
           <ul className="equipamentos">
             {opcoes.map(eq => {
               const n = vagas[eq] ?? 0

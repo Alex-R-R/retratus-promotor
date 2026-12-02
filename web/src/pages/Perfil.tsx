@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useAuth } from '../auth/AuthProvider'
 import { supabase } from '../lib/supabase'
 import { authErrorMessage, formatPhone, onlyDigits } from '../lib/format'
-import { LINK_LABEL, ROLE_LABEL } from '../lib/types'
+import { ROLE_LABEL } from '../lib/types'
 
 export default function Perfil() {
   const { profile, refreshProfile } = useAuth()
@@ -39,7 +39,7 @@ export default function Perfil() {
       <div className="cabecalho">
         <div>
           <h1 className="titulo">Meu cadastro</h1>
-          <p className="subtitulo">{ROLE_LABEL[profile.role]}, {LINK_LABEL[profile.link].toLowerCase()}. {profile.email}</p>
+          <p className="subtitulo">{ROLE_LABEL[profile.role]}. {profile.email}</p>
         </div>
       </div>
 

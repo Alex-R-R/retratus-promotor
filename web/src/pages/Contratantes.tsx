@@ -77,7 +77,6 @@ export default function Contratantes() {
               <select id="c-tipo" value={form.kind} onChange={e => setForm({ ...form, kind: e.target.value as ClienteTipo })}>
                 {(Object.keys(CLIENTE_TIPO_LABEL) as ClienteTipo[]).map(k => <option key={k} value={k}>{CLIENTE_TIPO_LABEL[k]}</option>)}
               </select>
-              <span className="dica">Define em que tipo de trabalho ele aparece para escolha.</span>
             </div>
           </div>
           <div className="duas-colunas">

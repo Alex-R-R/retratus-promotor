@@ -55,7 +55,6 @@ export default function Cadastro() {
         <div className="campo">
           <label htmlFor="telefone">Telefone com DDD</label>
           <input id="telefone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(91) 98888-7777" value={telefone} onChange={e => setTelefone(e.target.value)} />
-          <span className="dica">Usado pela gestão para falar com você sobre os trabalhos.</span>
         </div>
         <div className="campo">
           <label htmlFor="email">E-mail</label>

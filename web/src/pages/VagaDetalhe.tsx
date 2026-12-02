@@ -86,7 +86,6 @@ export default function VagaDetalhe() {
             </li>
           ))}
         </ol>
-        {vaga.type === 'acao' && <p className="dica">Em ações, a gestão pode escalar você em parte dos dias.</p>}
         {vaga.notes && <p className="notas">{vaga.notes}</p>}
       </section>
 

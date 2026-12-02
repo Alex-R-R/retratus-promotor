@@ -258,12 +258,10 @@ function TabelaEventos({ aoMudar }: { aoMudar: () => void }) {
     void feito(error, v === null ? 'Hora adicional removida.' : `Hora adicional agora vale ${brl(v)}.`)
   }
 
-  const maior = faixas?.length ? faixas[faixas.length - 1].hours : null
 
   return (
     <section className="secao tabela-eventos" aria-labelledby="tabela-eventos">
       <h2 id="tabela-eventos">Tabela de eventos</h2>
-      <p>Valor do promotor por duração do evento. Ao mudar, os eventos ainda não pagos e sem ajuste manual são recalculados.</p>
       {faixas === null && <p className="subtitulo">Carregando tabela…</p>}
       {faixas && (
         <div className="faixas">
@@ -280,7 +278,6 @@ function TabelaEventos({ aoMudar }: { aoMudar: () => void }) {
             <label htmlFor="hora-extra">Hora adicional (R$)</label>
             <input id="hora-extra" inputMode="decimal" value={extra} placeholder="Não definida" onChange={e => setExtra(e.target.value)}
               onBlur={() => void salvarExtra()} onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }} />
-            <span className="dica">{maior ? `Somada por hora acima de ${maior}h. Vazio: eventos maiores ficam para digitar.` : 'Vale para eventos acima da maior faixa.'}</span>
           </div>
         </div>
       )}

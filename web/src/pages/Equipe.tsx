@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '../auth/AuthProvider'
 import { supabase } from '../lib/supabase'
 import { formatDate, formatPhone } from '../lib/format'
-import { LINK_LABEL, ROLE_LABEL, type PersonLink, type Profile, type UserRole } from '../lib/types'
+import { ROLE_LABEL, type Profile, type UserRole } from '../lib/types'
 
 type Aba = 'pendentes' | 'ativos'
 
@@ -67,7 +67,7 @@ export default function Equipe() {
                 <div className="meta">
                   {p.phone && <span>{formatPhone(p.phone)}</span>}
                   {p.email && <span>{p.email}</span>}
-                  {aba === 'pendentes' ? <span>Cadastrado em {formatDate(p.created_at)}</span> : <span>{ROLE_LABEL[p.role]}, {LINK_LABEL[p.link].toLowerCase()}</span>}
+                  {aba === 'pendentes' ? <span>Cadastrado em {formatDate(p.created_at)}</span> : <span>{ROLE_LABEL[p.role]}</span>}
                 </div>
               </div>
               {dono && p.id !== eu?.id && (
@@ -75,10 +75,6 @@ export default function Equipe() {
                   <select aria-label={`Perfil de ${p.full_name}`} value={p.role} disabled={salvando === p.id}
                     onChange={e => void alterar(p, { role: e.target.value as UserRole }, 'Não foi possível mudar o perfil.')}>
                     {(Object.keys(ROLE_LABEL) as UserRole[]).map(r => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
-                  </select>
-                  <select aria-label={`Vínculo de ${p.full_name}`} value={p.link} disabled={salvando === p.id}
-                    onChange={e => void alterar(p, { link: e.target.value as PersonLink }, 'Não foi possível mudar o vínculo.')}>
-                    {(Object.keys(LINK_LABEL) as PersonLink[]).map(l => <option key={l} value={l}>{LINK_LABEL[l]}</option>)}
                   </select>
                   {p.approved
                     ? <button className="btn btn-linha" disabled={salvando === p.id} onClick={() => { if (confirm(`Suspender o acesso de ${p.full_name}?`)) void alterar(p, { approved: false }, 'Não foi possível suspender o acesso.') }}>Suspender acesso</button>
