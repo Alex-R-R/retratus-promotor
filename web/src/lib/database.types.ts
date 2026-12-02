@@ -103,6 +103,16 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"finance_entries": {
+                  Row: { "amount": number,"client_id": string | null,"created_at": string,"created_by": string | null,"description": string | null,"due_date": string,"id": string,"job_id": string | null,"kind": Database["public"]["Enums"]["finance_kind"],"paid_at": string | null,"profile_id": string | null,"supplier_id": string | null }
+                  Insert: { "amount": number,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"due_date": string,"id"?: string,"job_id"?: string | null,"kind": Database["public"]["Enums"]["finance_kind"],"paid_at"?: string | null,"profile_id"?: string | null,"supplier_id"?: string | null }
+                  Update: { "amount"?: number,"client_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"due_date"?: string,"id"?: string,"job_id"?: string | null,"kind"?: Database["public"]["Enums"]["finance_kind"],"paid_at"?: string | null,"profile_id"?: string | null,"supplier_id"?: string | null }
+                  Relationships: [{ foreignKeyName: "finance_entries_client_id_fkey"; columns: ["client_id"]; isOneToOne: false; referencedRelation: "clients"; referencedColumns: ["id"] }, { foreignKeyName: "finance_entries_supplier_id_fkey"; columns: ["supplier_id"]; isOneToOne: false; referencedRelation: "suppliers"; referencedColumns: ["id"] }, { foreignKeyName: "finance_entries_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] }, { foreignKeyName: "finance_entries_created_by_fkey"; columns: ["created_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] }, { foreignKeyName: "finance_entries_job_id_fkey"; columns: ["job_id"]; isOneToOne: false; referencedRelation: "jobs"; referencedColumns: ["id"] }]
+                },"suppliers": {
+                  Row: { "created_at": string,"id": string,"name": string }
+                  Insert: { "created_at"?: string,"id"?: string,"name": string }
+                  Update: { "created_at"?: string,"id"?: string,"name"?: string }
+                  Relationships: []
                 },"job_days": {
                   Row: {
                     "ends_at": string,"id": string,"job_id": string,"starts_at": string
@@ -339,11 +349,6 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "agenda":
-{ Args: { "p_from": string,"p_to": string }; Returns: {
-              "city": string,"ends_at": string,"id": string,"job_id": string,"location": string,"promoters": Json,"starts_at": string,"status": Database["public"]['Enums']["job_status"],"title": string,"type": Database["public"]['Enums']["job_type"]
-            }[]
-                           },
 "apply_to_job":
 { Args: { "p_equipment": (string)[],"p_job_id": string }; Returns: undefined
                            },
@@ -363,6 +368,7 @@ isOneToOne: false
               "aguardando_briefing": number,"briefing_fechado": number,"equipe_completa": number,"vagas_abertas": number
             }[]
                            },
+"finance_promoter_payments": { Args: { p_from: string; p_to: string }; Returns: { "amount": number | null,"full_name": string,"job_title": string,"paid_at": string | null,"selection_id": string,"work_date": string }[] },
 "is_staff":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
@@ -389,11 +395,6 @@ isOneToOne: false
 "media_overview":
 { Args: { "p_from": string,"p_to": string }; Returns: {
               "city": string,"client_name": string,"day_count": number,"first_start": string,"fotos": number,"job_id": string,"last_added_at": string,"last_end": string,"location": string,"media_count": number,"pastas": number,"status": Database["public"]['Enums']["job_status"],"team_count": number,"title": string,"type": Database["public"]['Enums']["job_type"],"videos": number
-            }[]
-                           },
-"my_jobs":
-{ Args: { "p_from": string,"p_to": string }; Returns: {
-              "city": string,"ends_at": string,"equipment": string,"job_id": string,"location": string,"starts_at": string,"status": Database["public"]['Enums']["job_status"],"title": string,"type": Database["public"]['Enums']["job_type"]
             }[]
                            },
 "payments_overview":
@@ -429,7 +430,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "briefing_status": "aguardando"|"fechado","client_kind": "evento"|"acao"|"ambos","job_status": "rascunho"|"publicado"|"realizado"|"cancelado","job_type": "evento"|"acao","media_kind": "foto"|"video"|"pasta","pay_source": "tabela"|"manual","person_link": "freelancer"|"employee"|"provider"|"unclassified","user_role": "owner"|"manager"|"media"|"promoter"
+            "briefing_status": "aguardando"|"fechado","client_kind": "evento"|"acao"|"ambos","finance_kind": "contratante"|"fornecedor"|"funcionario","job_status": "rascunho"|"publicado"|"realizado"|"cancelado","job_type": "evento"|"acao","media_kind": "foto"|"video"|"pasta","pay_source": "tabela"|"manual","person_link": "freelancer"|"employee"|"provider"|"unclassified","user_role": "owner"|"manager"|"media"|"promoter"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -549,7 +550,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "briefing_status": ["aguardando", "fechado"],"client_kind": ["evento", "acao", "ambos"],"job_status": ["rascunho", "publicado", "realizado", "cancelado"],"job_type": ["evento", "acao"],"media_kind": ["foto", "video", "pasta"],"pay_source": ["tabela", "manual"],"person_link": ["freelancer", "employee", "provider", "unclassified"],"user_role": ["owner", "manager", "media", "promoter"]
+            "briefing_status": ["aguardando", "fechado"],"client_kind": ["evento", "acao", "ambos"],"finance_kind": ["contratante", "fornecedor", "funcionario"],"job_status": ["rascunho", "publicado", "realizado", "cancelado"],"job_type": ["evento", "acao"],"media_kind": ["foto", "video", "pasta"],"pay_source": ["tabela", "manual"],"person_link": ["freelancer", "employee", "provider", "unclassified"],"user_role": ["owner", "manager", "media", "promoter"]
           }
         }
 } as const

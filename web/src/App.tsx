@@ -26,6 +26,7 @@ const Valores = lazy(() => import('./pages/Valores'))
 const Midias = lazy(() => import('./pages/Midias'))
 const MidiaTrabalho = lazy(() => import('./pages/MidiaTrabalho'))
 const EnviarMidias = lazy(() => import('./pages/EnviarMidias'))
+const Financeiro = lazy(() => import('./pages/Financeiro'))
 
 /** Links antigos de aviso (/jobs/<id>) levam à tela certa de cada perfil. */
 function JobsLegado() {
@@ -91,6 +92,7 @@ export default function App() {
       <Route path="/vagas" element={<Protegida acesso="promotor"><Vagas /></Protegida>} />
       <Route path="/vagas/:id" element={<Protegida acesso="promotor"><VagaDetalhe /></Protegida>} />
       <Route path="/agenda" element={<Protegida><Agenda /></Protegida>} />
+      <Route path="/financeiro" element={<Protegida acesso="gestao"><Financeiro /></Protegida>} />
       <Route path="/valores" element={<Protegida acesso="dono"><Valores /></Protegida>} />
       <Route path="/midias" element={<Protegida acesso="midias"><Midias /></Protegida>} />
       <Route path="/midias/:id" element={<Protegida acesso="midias"><MidiaTrabalho /></Protegida>} />
