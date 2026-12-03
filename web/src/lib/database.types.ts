@@ -267,14 +267,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "approved": boolean,"created_at": string,"email": string | null,"full_name": string,"id": string,"link": Database["public"]['Enums']["person_link"],"phone": string | null,"role": Database["public"]['Enums']["user_role"]
+                    "approved": boolean,"created_at": string,"email": string | null,"full_name": string,"id": string,"link": Database["public"]['Enums']["person_link"],"phone": string | null,"role": Database["public"]['Enums']["user_role"],"removed_at": string | null,"suspended_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "approved"?: boolean,"created_at"?: string,"email"?: string | null,"full_name"?: string,"id": string,"link"?: Database["public"]['Enums']["person_link"],"phone"?: string | null,"role"?: Database["public"]['Enums']["user_role"]
+                    "approved"?: boolean,"created_at"?: string,"email"?: string | null,"full_name"?: string,"id": string,"link"?: Database["public"]['Enums']["person_link"],"phone"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"removed_at"?: string | null,"suspended_at"?: string | null
                   }
                   Update: {
-                    "approved"?: boolean,"created_at"?: string,"email"?: string | null,"full_name"?: string,"id"?: string,"link"?: Database["public"]['Enums']["person_link"],"phone"?: string | null,"role"?: Database["public"]['Enums']["user_role"]
+                    "approved"?: boolean,"created_at"?: string,"email"?: string | null,"full_name"?: string,"id"?: string,"link"?: Database["public"]['Enums']["person_link"],"phone"?: string | null,"role"?: Database["public"]['Enums']["user_role"],"removed_at"?: string | null,"suspended_at"?: string | null
                   }
                   Relationships: [
                     
@@ -369,6 +369,7 @@ isOneToOne: false
             }[]
                            },
 "finance_promoter_payments": { Args: { p_from: string; p_to: string }; Returns: { "amount": number | null,"full_name": string,"job_title": string,"paid_at": string | null,"selection_id": string,"work_date": string }[] },
+"set_person_status": { Args: { p_action: string; p_id: string }; Returns: undefined },
 "is_staff":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },

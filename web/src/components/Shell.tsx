@@ -15,7 +15,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   // Recontado a cada troca de página, para refletir aprovações recém-feitas.
   useEffect(() => {
     if (!staff) return
-    supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('approved', false)
+    supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('approved', false).is('suspended_at', null).is('removed_at', null)
       .then(({ count }) => setPendentes(count ?? 0))
   }, [staff, pathname])
 

@@ -11,12 +11,13 @@ export default function Aguardando() {
   if (!session) return <Navigate to="/entrar" replace />
   if (profile?.approved) return <Navigate to="/" replace />
 
+  const semAcesso = !!(profile?.suspended_at || profile?.removed_at)
   const primeiroNome = profile?.full_name?.split(' ')[0]
 
   return (
     <AcessoLayout
-      titulo={primeiroNome ? `${primeiroNome}, seu cadastro está em análise` : 'Seu cadastro está em análise'}
-      subtitulo="Os donos da Retratus conferem cada cadastro. Assim que aprovarem, você recebe um aviso aqui e passa a ver as vagas abertas."
+      titulo={semAcesso ? 'Seu acesso está suspenso' : primeiroNome ? `${primeiroNome}, seu cadastro está em análise` : 'Seu cadastro está em análise'}
+      subtitulo={semAcesso ? 'Fale com a gestão da Retratus.' : 'Os donos da Retratus conferem cada cadastro. Assim que aprovarem, você recebe um aviso aqui e passa a ver as vagas abertas.'}
       rodape={<button className="btn-texto" onClick={() => void signOut()}>Sair</button>}
     >
       {profileError && <p className="erro" role="alert">{profileError}</p>}

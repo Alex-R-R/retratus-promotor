@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthProvider'
 import { Etiqueta, Ocupacao } from '../components/JobBits'
 import { supabase } from '../lib/supabase'
@@ -19,6 +19,8 @@ export default function TrabalhoDetalhe() {
   const { id } = useParams() as { id: string }
   const { profile } = useAuth()
   const gestao = isStaff(profile)
+  const dono = profile?.role === 'owner'
+  const navigate = useNavigate()
 
   const [job, setJob] = useState<Job | null>(null)
   const [dias, setDias] = useState<Dia[]>([])
@@ -317,6 +319,23 @@ export default function TrabalhoDetalhe() {
           </div>
         </form>
       </dialog>
+
+      {dono && (
+        <section className="secao zona-final" aria-label="Excluir trabalho">
+          <div className="acoes-linha">
+            <button className="btn btn-linha perigo" disabled={ocupado} onClick={() => void excluirTrabalho()}>Excluir trabalho</button>
+          </div>
+        </section>
+      )}
     </>
   )
+
+  async function excluirTrabalho() {
+    if (!job || !confirm(`Excluir "${job.title}"? Somem os dias, vagas, candidaturas, escalas, valores e links de mídia deste trabalho. Não dá para desfazer.`)) return
+    setOcupado(true)
+    const { error } = await supabase.from('jobs').delete().eq('id', id)
+    setOcupado(false)
+    if (error) return setErro(dbError(error, 'Não foi possível excluir o trabalho.'))
+    navigate('/trabalhos', { replace: true })
+  }
 }
